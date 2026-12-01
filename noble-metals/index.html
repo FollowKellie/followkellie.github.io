@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noble Metals</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="A telling, in gold.">
+<meta property="og:type" content="music.album">
+<meta property="og:title" content="Noble Metals">
+<meta property="og:description" content="A telling, in gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;1,9..144,200&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#000; --bg2:#0b0b0c; --ink:#ece7df; --soft:#8e867c; --faint:#565049;
+ --gold:#c9a227; --copper:#c8805e; --plat:#cfd2d4; --line:#1c1a18; --focus:#c8805e;
+ --fs:20px; --serif:"Source Serif 4",Georgia,serif; --display:"Fraunces",Georgia,serif;
+ --sans:"Inter",system-ui,sans-serif;
+}
+:root[data-theme=light]{--bg:#f3eee5;--bg2:#fffdf8;--ink:#241f1a;--soft:#6e6558;--faint:#9a9185;--line:#e0d7c8}
+:root[data-size=big]{--fs:24px} :root[data-size=huge]{--fs:29px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:300 var(--fs)/1.75 var(--serif);padding-bottom:140px;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--bg2);padding:8px 14px;border-radius:10px;z-index:99}
+.skip:focus{left:8px}
+
+/* ---- controls, deliberately quiet ---- */
+.tools{font-family:var(--sans);font-weight:300;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;
+ padding:12px 16px;font-size:.62em;color:var(--faint);border-bottom:1px solid var(--line)}
+.tools label{display:flex;gap:5px;align-items:center}
+button,select{font:inherit;color:var(--soft);background:transparent;border:1px solid var(--line);
+ border-radius:999px;padding:6px 13px;cursor:pointer;min-height:34px}
+button:hover,select:hover{border-color:var(--gold);color:var(--ink)}
+
+/* ---- the cover ---- */
+.cover{position:relative;min-height:min(92vh,980px);display:grid;place-items:center;overflow:hidden}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.cover .veil{position:absolute;inset:0;
+ background:radial-gradient(ellipse at 50% 45%,rgba(10,9,8,.12) 0%,rgba(10,9,8,.62) 58%,rgba(10,9,8,.94) 100%)}
+.cover .t{position:relative;text-align:center;padding:40px 20px}
+h1{font:200 clamp(52px,12vw,138px)/.92 var(--display);margin:0;letter-spacing:-.025em;
+ color:#f7efe0;text-shadow:0 2px 40px rgba(0,0,0,.65)}
+h1 .m{display:block;color:var(--gold);font-style:italic;font-weight:300}
+.cover .sub{font-family:var(--sans);font-weight:200;margin:30px 0 0;color:#ddd3c4;font-size:.62em;letter-spacing:.52em;text-transform:uppercase;text-indent:.52em;
+ text-shadow:0 1px 18px rgba(0,0,0,.8)}
+.cover .for{font-family:var(--sans);font-weight:200;margin:14px 0 0;color:#8e867c;font-size:.56em;letter-spacing:.34em;text-transform:uppercase;text-indent:.34em}
+
+/* ---- the foreword ---- */
+.about{max-width:33em;margin:0 auto;padding:clamp(80px,12vw,150px) 22px 20px;font-size:.98em}
+.about p{margin:0 0 1.15em}
+.about p:first-of-type{font-size:1.05em;color:var(--gold);font-family:var(--display);
+ font-weight:300;letter-spacing:.04em}
+.about .sign{font-family:var(--display);font-style:italic;font-size:1.3em;color:var(--ink);margin-top:1.6em}
+.about .mark{margin:0 auto 42px;max-width:220px}
+.about .mark img{width:100%;height:auto;display:block}
+.about .bar{margin-top:24px}
+.draftflag{background:#1a1612;border-left:2px solid var(--copper);padding:10px 14px;border-radius:6px;
+ font-size:.66em;color:var(--soft);font-style:italic;line-height:1.55}
+:root[data-theme=light] .draftflag{background:#f7f0e2}
+
+/* ---- the three strands ---- */
+main{max-width:1080px;margin:0 auto;padding:0 22px}
+.strand{display:block;text-align:center;padding:clamp(86px,15vw,190px) 0;border-top:0}
+.artwork{margin:0 auto;max-width:min(560px,82vw)}
+.artwork img{width:100%;height:auto;display:block;aspect-ratio:1;object-fit:cover;
+ /* the page does the masking, so raw generated art can be dropped in unedited:
+    a soft radial fade dissolves any background into the black ground. */
+ -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 56%,rgba(0,0,0,.72) 70%,transparent 83%);
+ mask-image:radial-gradient(circle at 50% 50%,#000 56%,rgba(0,0,0,.72) 70%,transparent 83%)}
+.artwork figcaption{font-family:var(--sans);font-weight:200;margin-top:20px;font-size:.52em;color:var(--faint);letter-spacing:.3em;
+ text-transform:uppercase;text-align:center;text-indent:.3em}
+.glyph{font-size:1.15em;margin:0 0 10px;line-height:1;opacity:.75}
+.words{margin-top:44px}
+.words h2{font:200 clamp(38px,6vw,64px)/1 var(--display);margin:0;letter-spacing:-.02em;color:var(--ink)}
+.whofor{font-family:var(--sans);font-weight:300;margin:14px 0 30px;color:var(--copper);font-size:.56em;letter-spacing:.42em;text-transform:uppercase;text-indent:.42em}
+.words h3{font:400 1.45em/1.25 var(--display);margin:0 0 4px}
+.subt{margin:0 0 10px;color:var(--soft);font-size:.8em;font-style:italic}
+.line{margin:0 auto 24px;font-size:.92em;color:var(--soft);max-width:34ch}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+.play,.dl{font-family:var(--sans);font-weight:300;display:inline-flex;align-items:center;padding:12px 28px;border-radius:999px;
+ font-size:.6em;letter-spacing:.24em;text-transform:uppercase;text-indent:.24em;text-decoration:none;
+ border:1px solid var(--line);color:var(--ink);background:transparent;cursor:pointer;min-height:44px}
+.play{border-color:var(--gold);color:var(--gold)}
+.play:hover,.play.now{background:var(--gold);color:#0a0908;border-color:var(--gold)}
+.dl:hover{border-color:var(--soft)}
+.slot{border:1px dashed var(--line);border-radius:10px;padding:18px 22px;margin:0 auto;max-width:48ch;
+ font-size:.68em;color:var(--soft);line-height:1.7;text-align:left}
+.slot b{font-family:var(--sans);font-weight:300;color:var(--copper);letter-spacing:.24em;text-transform:uppercase}
+.block{margin:34px auto 0;max-width:46ch;border-top:1px solid var(--line);padding-top:16px}
+.bar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:center;font-size:.66em}
+.bar b{font-family:var(--sans);font-weight:300;color:var(--faint);letter-spacing:.3em;text-transform:uppercase;text-indent:.3em}
+.text{display:none;white-space:pre-wrap;margin:14px auto 0;max-width:46ch;font-size:.88em;color:var(--soft);text-align:left}
+.block.open .text{display:block}
+.speaking{background:#17130e;border-radius:8px;padding:10px 14px;margin-left:-14px;margin-right:-14px}
+:root[data-theme=light] .speaking{background:#f7f0e2}
+
+.files{border-top:1px solid var(--line);padding:clamp(60px,9vw,104px) 0 0;max-width:34em;margin:0 auto;text-align:center}
+.files h2{font:200 clamp(28px,4vw,42px)/1.1 var(--display);margin:0 0 14px}
+.files p{margin:0 auto 1.3em;font-size:.9em;color:var(--soft);max-width:34ch}
+.note{color:var(--faint);font-size:.8em;font-style:italic}
+
+
+/* ---- her own eye, pulled out of the video and floated on the void ---- */
+.sig{padding:clamp(84px,13vw,170px) 0 0;text-align:center}
+.sig .orb{width:min(430px,74vw);aspect-ratio:1;margin:0 auto;position:relative;overflow:hidden;
+ -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 50%,rgba(0,0,0,.7) 66%,transparent 80%);
+ mask-image:radial-gradient(circle at 50% 50%,#000 50%,rgba(0,0,0,.7) 66%,transparent 80%)}
+.sig video,.sig .orb img{width:100%;height:100%;object-fit:cover;object-position:44% 50%;
+ transform:scale(1.3);display:block}
+.sig figcaption{font-family:var(--sans);font-weight:200;margin-top:26px;font-size:.56em;color:var(--faint);
+ letter-spacing:.28em;text-transform:uppercase;text-indent:.28em}
+@media(prefers-reduced-motion:reduce){.sig video{display:none}}
+footer{font-family:var(--sans);font-weight:200;max-width:1080px;margin:120px auto 0;padding:26px;color:#3b3732;
+ font-size:.5em;letter-spacing:.28em;text-transform:uppercase;text-align:center;border-top:1px solid var(--line)}
+
+#player[hidden]{display:none}
+#player{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(14,12,11,.97);
+ backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:12px 18px;
+ display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:center}
+:root[data-theme=light] #player{background:rgba(255,253,248,.97)}
+#player img{width:54px;height:54px;border-radius:3px;object-fit:cover}
+#player .np{font-size:.72em;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;color:var(--soft)}
+#player .np b{font-weight:400;color:var(--ink);font-family:var(--display);font-size:1.15em}
+#player audio{width:100%;max-width:620px;display:block;margin-top:5px;height:34px}
+#player .pbtns{display:flex;gap:6px;margin-left:auto}
+#player .pbtns button{min-height:30px;padding:2px 11px}
+
+@media(max-width:760px){
+ .strand{padding:70px 0}
+ .artwork{max-width:88vw}
+ .cover{min-height:78vh}
+ #player{grid-template-columns:42px 1fr}
+ #player img{width:42px;height:42px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the music</a>
+
+<header class="cover">
+ <img src="art/cover_embrace.jpg" alt="Two figures embracing in the surf, painted on a gold ground">
+ <div class="veil"></div>
+ <div class="t">
+  <h1>Noble<span class="m">Metals</span></h1>
+  <p class="sub">His telling</p>
+  <p class="for">for Lasse</p>
+ </div>
+</header>
+
+<div class="about">
+<figure class="mark"><img src="art/kellie_jewelled-iris.jpg" alt="An iris rendered in pale silver fibres set with blue and white stones, with a heart-shaped freckle in amber" loading="eager"></figure>
+<p>Happy birthday, Lasse.</p>
+<p>Congratulations on The Open. First one in years, and I've been listening.</p>
+<p>This started as a story in three chapters &mdash; one for you, one for Christina, one for the two of you together. This one is yours.</p>
+<p>Artist to artist. You know how we roll. I'm a storyteller. This isn't inspired by, and it isn't a biography.</p>
+<p>One night I put on Buffalo Skinners, the whole thing, and something opened. A whole story came out of me, out loud, a soul's first journey from beginning to end, one I didn't know I was carrying. Later you told me to record everything. The laundromat, you said. Record the laundromat and it's yours, because nobody else is recording that laundromat.</p>
+<p>So I have been recording everything, and this is made of that. The beats and tunes began as me humming into recorded notes. The words grew out of my earlier writings and journals, the press kit we worked on, some research, and fond memories. The cover is my own, painted by hand in gold. The eyes are mine too.</p>
+<p>When I finally met you both, I saw two very different people looking at each other with admiration and respect for the whole person. A witness, a mirror, and an affirmation, from time to time. We could all use that. You seem to have found it in each other.</p>
+<p>Noble metals are the ones that do not corrode.</p>
+<p>Honest truth: I have been working on this for longer than is probably sane. I'm not even a professional producer, and I still cannot wrangle myself away from perfectionism.</p>
+<p>I didn't come to the epiphany until I was meditating on your special day. The day after your special day, apparently &mdash; I think I have it wrong in my calendar.</p>
+<p>So while you were not nursing a hangover, because you're more mature than that, I was having a revelation. I scrapped all of those perfect tracks for something else completely. Here's to a gamble and an insight in the night. I'm running with it.</p>
+<p>I hope you hear the audience and know it's a metaphor for how much you mean to the world &mdash; to literal audiences all around the world, and to little old me, who is only two or three years behind you. So my jubilee is coming up. Put it on your calendars. I won't be doing anything. 🙂</p>
+<p>I don't want to be offensive. You know I love you. And I wouldn't be surprised if AI is not your best friend.</p>
+<p>A tool rendered the music, in a voice trained on mine.</p>
+<p class="sign">Tillykke.<br>Kellie</p>
+</div>
+
+<main id="main">
+<section class="strand" id="t1">
+ <figure class="artwork"><img src="art/his_gold_clean.jpg" alt="The golden eye" loading="lazy"><figcaption>The golden eye</figcaption></figure>
+ <div class="words">
+  <p class="glyph">🪶</p>
+  <h2>His</h2>
+  <p class="whofor">for Lasse</p>
+  <h3>Gold</h3><div class="row"><button class="play" data-n="1">&#9654;&ensp;Play</button><a class="dl" href="audio/gold_his.mp3" download>&#10515;&ensp;Take the file</a></div><div class="block"><div class="bar"><b>Words</b><button class="toggle" aria-expanded="false">Show</button></div><div class="text">the boy
+the field
+the sky
+sky... sky...
+
+hello,
+love.
+
+To remember.
+
+Born in the low flat country, a family of storytellers,
+his great-grandfather&#x27;s gold on the shelf.
+He turned those tales into his own.
+Ten years, a caravan of sound,
+and every desert learned his name.
+The beat began and went on, and on, and on...
+
+Till the road wore through, and he laid it down, down, down.
+He laid it down and walked away. From the flame.
+The fame,
+flickering,
+gone.
+
+Gone so far away, and the beat stopped.
+The day was done.
+A daze, dazed and numb.
+
+Turkish cliff and mountain.
+An alchemist climbing, scaling pain.
+He went quiet.
+No stage. No schedule. No BPM.
+None.
+
+At the lake, a ritual.
+The night before the silence, he played it to the water,
+and sent it to a friend.
+
+Deeper into the Chamber, where the Chamber holds only truth.
+Switched off thought, stood open,
+free falling in a state of surrender and trust.
+Let it go, set it down, unburdened, profound.
+
+Can&#x27;t fall off the ground.
+
+Silence.
+Sound.
+
+Sound, sound, sound, sounding,
+rhythm rebounding, gravity grounding.
+Be becoming true, truly remembering.
+What wanted to become was unfolding.
+The future had a way of exceeding expectations.
+
+Ineffable home!
+A more noble metal was waiting.
+
+Wanting becoming... awe,
+wonderful, stunning... it&#x27;s you.</div></div>
+ </div>
+</section>
+<section class="files"><h2>The file is yours</h2><p>This downloads as a file, not a stream. If you want the stems, say the word and I will send them &mdash; no expectation either way.</p><p class="row"><a class="dl" href="audio/gold_his.mp3" download>&#10515;&ensp;Gold</a></p></section>
+</main>
+
+<figure class="sig">
+ <div class="orb">
+  <video id="hereye" poster="art/her_eye_poster.png"
+         muted loop playsinline autoplay preload="metadata"
+         aria-label="A close-up of Kellie's eye, blinking">
+   <source src="video/her_eye.mp4" type="video/mp4">
+   <source src="video/her_eye.mov" type="video/quicktime">
+   <img src="art/her_eye_poster.png" alt="A close-up of Kellie's eye">
+  </video>
+ </div>
+ <figcaption>I have a heart freckle in my eye</figcaption>
+</figure>
+
+<footer>Paintings and objects by Kellie &middot; unlisted</footer>
+
+<div id="player" hidden>
+ <img id="pArt" src="" alt="">
+ <div>
+  <div class="np"><b id="pTitle">&mdash;</b><span id="pStrand"></span>
+   <span class="pbtns"><button id="pPrev">&#9664;</button><button id="pNext">&#9654;</button></span></div>
+  <audio id="audio" controls preload="none"></audio>
+ </div>
+</div>
+
+<script>
+const D={"tracks": [{"n": 1, "title": "Gold", "strand": "His", "audio": "audio/gold_his.mp3", "art": "art/his_gold_clean.jpg", "suno": ""}]};
+const $=(s,r=document)=>r.querySelector(s);
+let cur=0;
+function play(n){const t=D.tracks.find(x=>x.n===n); if(!t||!t.audio) return; cur=n;
+ $('#player').hidden=false; $('#pTitle').textContent=t.title||t.strand; $('#pStrand').textContent=t.strand;
+ if(t.art){$('#pArt').src=t.art; $('#pArt').hidden=false} else {$('#pArt').hidden=true}
+ const a=$('#audio'); a.src=t.audio; a.play().catch(()=>{});
+ document.querySelectorAll('.play').forEach(b=>b.classList.toggle('now',b.dataset&&+b.dataset.n===n));}
+function next(d){const w=D.tracks.filter(t=>t.audio); if(!w.length) return;
+ let i=w.findIndex(t=>t.n===cur); i=(i+d+w.length)%w.length; play(w[i].n);}
+$('#pPrev').onclick=()=>next(-1); $('#pNext').onclick=()=>next(1);
+$('#audio').addEventListener('ended',()=>next(1));
+document.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return;
+ if(b.classList.contains('play')) play(+b.dataset.n);
+ else if(b.classList.contains('toggle')){const bl=b.closest('.block'); bl.classList.toggle('open');
+  const o=bl.classList.contains('open'); b.textContent=o?'Hide':'Show'; b.setAttribute('aria-expanded',o);}});
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){const v=document.getElementById('hereye'); if(v){v.pause(); v.removeAttribute('autoplay');}}
+</script>
+</body>
+</html>

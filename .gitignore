@@ -1,1 +1,4 @@
 assets/clip_*.json
+.DS_Store
+.claude/
+*.bak_*
