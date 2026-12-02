@@ -55,7 +55,7 @@ h1 .m{display:block;color:var(--gold);font-style:italic;font-weight:300}
 /* ---- the foreword ---- */
 .about{max-width:33em;margin:0 auto;padding:clamp(80px,12vw,150px) 22px 20px;font-size:.98em}
 .about p{margin:0 0 1.15em}
-.about p:first-of-type{font-size:1.05em;color:var(--gold);font-family:var(--display);
+.about > p:first-of-type{font-size:1.05em;color:var(--gold);font-family:var(--display);
  font-weight:300;letter-spacing:.04em}
 .about .sign{font-family:var(--display);font-style:italic;font-size:1.3em;color:var(--ink);margin-top:1.6em}
 .about .mark{margin:0 auto 42px;max-width:220px}
@@ -98,6 +98,9 @@ main{max-width:1080px;margin:0 auto;padding:0 22px}
 .bar b{font-family:var(--sans);font-weight:300;color:var(--faint);letter-spacing:.3em;text-transform:uppercase;text-indent:.3em}
 .text{display:none;white-space:pre-wrap;margin:14px auto 0;max-width:46ch;font-size:.88em;color:var(--soft);text-align:left}
 .block.open .text{display:block}
+.text.prose{white-space:normal}
+.text.prose p{margin:0 0 1em}
+.text.prose p:last-child{margin:0}
 .speaking{background:#17130e;border-radius:8px;padding:10px 14px;margin-left:-14px;margin-right:-14px}
 :root[data-theme=light] .speaking{background:#f7f0e2}
 
@@ -149,7 +152,7 @@ footer{font-family:var(--sans);font-weight:200;max-width:1080px;margin:120px aut
  <div class="veil"></div>
  <div class="t">
   <h1>Noble<span class="m">Metals</span></h1>
-  <p class="sub">His telling</p>
+  <p class="sub">Jubilee</p>
   <p class="for">for Lasse</p>
  </div>
 </header>
